@@ -1,0 +1,397 @@
+/* Virtual Pet Simulator CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff7ae9, #6e8efb);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 5px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .pet-section {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .pet-container {
+            background: linear-gradient(to bottom, #c2e9fb, #a1c4fd);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .pet {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-body {
+            width: 120px;
+            height: 120px;
+            background-color: #ffb6c1;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .pet-head {
+            width: 80px;
+            height: 80px;
+            background-color: #ffb6c1;
+            border-radius: 45% 45% 40% 40%;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+        
+        .pet-ear {
+            width: 25px;
+            height: 35px;
+            background-color: #ff9aad;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -15px;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-ear.left {
+            left: 15px;
+            transform: rotate(-20deg);
+        }
+        
+        .pet-ear.right {
+            right: 15px;
+            transform: rotate(20deg);
+        }
+        
+        .pet-eye {
+            width: 15px;
+            height: 15px;
+            background-color: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            transition: all 0.3s ease;
+        }
+        
+        .pet-eye.left {
+            left: 20px;
+        }
+        
+        .pet-eye.right {
+            right: 20px;
+        }
+        
+        .pet-eye.happy {
+            height: 8px;
+            border-radius: 50%;
+            background-color: transparent;
+            border-bottom: 3px solid #333;
+        }
+        
+        .pet-nose {
+            width: 15px;
+            height: 10px;
+            background-color: #ff6b88;
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+        
+        .pet-mouth {
+            width: 20px;
+            height: 10px;
+            border-bottom: 3px solid #ff6b88;
+            border-radius: 0 0 50% 50%;
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }
+        
+        .pet-mouth.happy {
+            width: 25px;
+            height: 15px;
+            border-bottom: 4px solid #ff6b88;
+            border-radius: 0 0 50% 50%;
+        }
+        
+        .pet-mouth.eating {
+            width: 25px;
+            height: 15px;
+            background-color: #ff6b88;
+            border-radius: 50%;
+            animation: chew 0.5s infinite;
+        }
+        
+        .pet-speech {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        
+        .pet-speech::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid white;
+        }
+        
+        .pet-speech.show {
+            opacity: 1;
+        }
+        
+        .status-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .status-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6e8efb;
+            font-size: 1.5rem;
+        }
+        
+        .status-bar {
+            margin-bottom: 20px;
+        }
+        
+        .status-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .bar-container {
+            height: 20px;
+            background-color: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .hunger-bar {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        }
+        
+        .happiness-bar {
+            background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+        }
+        
+        .energy-bar {
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+        }
+        
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .action-btn:active {
+            transform: translateY(0);
+        }
+        
+        .action-btn i {
+            font-size: 1.2rem;
+        }
+        
+        .sleeping {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+        }
+        
+        .sleeping .pet-body,
+        .sleeping .pet-head {
+            background-color: #a1c4fd;
+        }
+        
+        .sleeping .pet-eye,
+        .sleeping .pet-mouth {
+            display: none;
+        }
+        
+        .sleeping .pet-nose {
+            background-color: #4b6cb7;
+        }
+        
+        .sleeping .pet::after {
+            content: "Zzz";
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            font-size: 1.5rem;
+            color: #6e8efb;
+            animation: snore 2s infinite;
+        }
+        
+        @keyframes snore {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .happy {
+            animation: happyJump 0.5s ease infinite;
+        }
+        
+        @keyframes happyJump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .eating {
+            animation: eat 0.5s ease infinite;
+        }
+        
+        @keyframes eat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes chew {
+            0%, 100% { height: 15px; }
+            50% { height: 8px; }
+        }
+        
+        .greeting {
+            animation: greet 1s ease;
+        }
+        
+        @keyframes greet {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        .message {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 24px;
+            color: #6e8efb;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .pet-container {
+                height: 250px;
+            }
+        }
+    

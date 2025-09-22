@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Pet Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Virtual Pet Simulator</h1>
+            <p class="subtitle">Take care of your new furry friend!</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="pet-section">
+                <h2>Your Pet</h2>
+                <div class="pet-container">
+                    <div class="pet" id="pet">
+                        <div class="pet-speech" id="pet-speech">Hi there!</div>
+                        <div class="pet-head">
+                            <div class="pet-ear left"></div>
+                            <div class="pet-ear right"></div>
+                            <div class="pet-eye left"></div>
+                            <div class="pet-eye right"></div>
+                            <div class="pet-nose"></div>
+                            <div class="pet-mouth"></div>
+                        </div>
+                        <div class="pet-body"></div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="action-btn" id="feed-btn">
+                        <i>🍕</i> Feed
+                    </button>
+                    <button class="action-btn" id="play-btn">
+                        <i>🎾</i> Play
+                    </button>
+                    <button class="action-btn" id="sleep-btn">
+                        <i>😴</i> Sleep
+                    </button>
+                    <button class="action-btn" id="greet-btn">
+                        <i>👋</i> Greet
+                    </button>
+                </div>
+                
+                <div class="message" id="message">
+                    Welcome to your new pet! Start taking care of it.
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <h2 class="status-title">Pet Status</h2>
+                
+                <div class="status-bar">
+                    <div class="status-label">
+                        <span>Hunger</span>
+                        <span id="hunger-value">50%</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar hunger-bar" id="hunger-bar" style="width: 50%;"></div>
+                    </div>
+                </div>
+                
+                <div class="status-bar">
+                    <div class="status-label">
+                        <span>Happiness</span>
+                        <span id="happiness-value">50%</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar happiness-bar" id="happiness-bar" style="width: 50%;"></div>
+                    </div>
+                </div>
+                
+                <div class="status-bar">
+                    <div class="status-label">
+                        <span>Energy</span>
+                        <span id="energy-value">50%</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar energy-bar" id="energy-bar" style="width: 50%;"></div>
+                    </div>
+                </div>
+                
+                <div class="status-info">
+                    <h3>How to Care for Your Pet</h3>
+                    <ul>
+                        <li>Feed your pet when it's hungry</li>
+                        <li>Play with your pet to make it happy</li>
+                        <li>Put your pet to sleep when it's tired</li>
+                        <li>Keep all stats above 20% for a healthy pet</li>
+                        <li>Greet your pet to see cute reactions!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Virtual Pet Simulator &copy; 2023 | Created with HTML, CSS, and JavaScript</p>
+        </footer>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
